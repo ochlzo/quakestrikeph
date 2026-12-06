@@ -1730,6 +1730,27 @@ a {
   .bulletin-shell .dashboard { padding: 0; }
   .bulletin-sidebar-head { padding-top: max(16px, env(safe-area-inset-top)); }
 }
+
+.bulletin-content-header-shell {
+  background: var(--card);
+}
+.bulletin-content-header .alerts-button { grid-column: 3; }
+@media (width > 760px) {
+  .bulletin-content-header-shell { border-bottom: 1px solid var(--line, var(--border)); }
+  .bulletin-content-header {
+    width: min(1280px, calc(100% - 64px));
+    height: 68px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 760px) {
+  .bulletin-content-header { width: 100%; }
+  .bulletin-content-header .bulletin-content-brand { display: none; }
+  .bulletin-content-header .bulletin-mobile-title { grid-area: 1 / 2; }
+  .bulletin-content-header [data-slot="sidebar-trigger"] { grid-area: 1 / 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bulletin-shell [data-slot="sidebar-gap"],
   .bulletin-shell [data-slot="sidebar-container"],

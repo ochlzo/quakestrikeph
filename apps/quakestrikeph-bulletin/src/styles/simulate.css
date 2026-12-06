@@ -3,7 +3,6 @@ body.simulate-page {
   display: flex;
   flex-direction: column;
 }
-.simulation-header .alerts-button { grid-column: 3; }
 .simulate-page .skip { z-index: 60; }
 .simulate-page #simulator { flex: 1 0 auto; padding-block: 16px 56px; }
 .simulate-page h1 { margin-bottom: 22px; }
@@ -107,7 +106,6 @@ body.simulate-page {
 .simulate-radius-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--forecast-muted); }
 
 @media (width > 760px) {
-  .simulation-header { height: 68px; padding-inline: 0; }
   .simulate-radius-figure {
     align-self: stretch;
     display: grid;
@@ -117,11 +115,6 @@ body.simulate-page {
 }
 
 @media (max-width: 760px) {
-  .simulation-header-shell { border-bottom: 0; }
-  .simulation-header.shell { width: 100%; }
-  .simulation-header .simulation-brand { display: none; }
-  .simulation-header .bulletin-mobile-title { grid-area: 1 / 2; }
-  .simulation-header [data-slot="sidebar-trigger"] { grid-area: 1 / 1; }
   .simulate-workspace { grid-template-columns: 1fr; gap: 21px; }
   .simulate-page h1 { margin-bottom: 14px; }
   .simulate-map { height: clamp(235px, 64vw, 360px); }

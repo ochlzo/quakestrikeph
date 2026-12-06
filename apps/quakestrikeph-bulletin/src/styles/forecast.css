@@ -107,8 +107,7 @@ h3 {
 .skip:focus {
   transform: none;
 }
-header,
-.simulation-header-shell {
+header {
   background: white;
   border-bottom: 1px solid var(--line);
 }

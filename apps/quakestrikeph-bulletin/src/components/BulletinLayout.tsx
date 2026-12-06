@@ -17,6 +17,7 @@ const bulletinPages = [
 ] as const;
 
 type BulletinPage = (typeof bulletinPages)[number]["href"];
+type BulletinContentPage = Exclude<BulletinPage, "/">;
 
 function BulletinSidebar({ filters, results, settings = false, page = "/", footer, onHover, onFocus }: { filters?: ReactNode; results?: ReactNode; settings?: boolean; page?: BulletinPage; footer?: ReactNode; onHover?: (active: boolean) => void; onFocus?: (active: boolean) => void }) {
   const { isMobile, setOpenMobile } = useSidebar();
@@ -58,11 +59,11 @@ function BulletinSidebar({ filters, results, settings = false, page = "/", foote
 
 function BulletinHeader({ settings = false, page = "/" }: { settings?: boolean; page?: BulletinPage }) {
   const { isMobile, open, openMobile } = useSidebar();
-  const simulation = page === "/simulate-forecast";
+  const contentPage = page !== "/";
   return (
-    <header className={`site-header bulletin-header${simulation ? " simulation-header shell" : ""}`}>
-      {((!settings && !simulation) || isMobile) && <SidebarTrigger className="aria-expanded:bg-transparent hover:aria-expanded:bg-muted" aria-label="Toggle sidebar" aria-expanded={isMobile ? openMobile : open} />}
-      {simulation && <Logo className="simulation-brand" />}
+    <header className={`site-header bulletin-header${contentPage ? " bulletin-content-header" : ""}${page === "/simulate-forecast" ? " simulation-header" : ""}`}>
+      {((!settings && !contentPage) || isMobile) && <SidebarTrigger className="aria-expanded:bg-transparent hover:aria-expanded:bg-muted" aria-label="Toggle sidebar" aria-expanded={isMobile ? openMobile : open} />}
+      {contentPage && <Logo className="bulletin-content-brand" />}
       <a className="bulletin-mobile-title" href="/" aria-label="QuakeStrike PH Bulletin home">QuakeStrike PH</a>
       {!isMobile && !settings && (
         <nav className="site-nav" aria-label="Main navigation">
@@ -87,20 +88,24 @@ function BulletinHeader({ settings = false, page = "/" }: { settings?: boolean; 
   );
 }
 
-function SimulationMobileSidebar() {
+function BulletinContentMobileSidebar({ page }: { page: BulletinContentPage }) {
   const { isMobile } = useSidebar();
-  return isMobile ? <BulletinSidebar page="/simulate-forecast" /> : null;
+  return isMobile ? <BulletinSidebar page={page} /> : null;
 }
 
-export function SimulationHeader() {
+export function BulletinContentHeader({ page }: { page: BulletinContentPage }) {
   return (
     <RouterProvider navigate={(href) => void navigate(href)}>
-      <SidebarProvider defaultOpen={false} className="simulation-header-shell min-h-0">
-        <SimulationMobileSidebar />
-        <BulletinHeader page="/simulate-forecast" />
+      <SidebarProvider defaultOpen={false} className="bulletin-content-header-shell min-h-0">
+        <BulletinContentMobileSidebar page={page} />
+        <BulletinHeader page={page} />
       </SidebarProvider>
     </RouterProvider>
   );
+}
+
+export function SimulationHeader() {
+  return <BulletinContentHeader page="/simulate-forecast" />;
 }
 
 export default function BulletinLayout({ filters, results, children, settings = false, sidebarFooter, sidebarMenuOpen = false }: {

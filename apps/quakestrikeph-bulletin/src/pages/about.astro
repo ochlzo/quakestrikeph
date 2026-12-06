@@ -1,0 +1,238 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { Activity, ArrowRight, MapPin, Siren } from 'lucide-react';
+import { BulletinContentHeader } from '@/components/BulletinLayout';
+import BulletinTabMotion from '@/components/BulletinTabMotion.astro';
+import { LinkButton } from '@/components/ui/button';
+import '@/styles/globals.css';
+
+const developers = [
+  { name: 'Sean Dylan Armenta', photo: 'sean-dylan-armenta.webp' },
+  { name: 'Chenie Nina Buergo', photo: 'chenie-nina-buergo.webp', closeCrop: true },
+  { name: 'John Benedict Candelaria', photo: 'john-benedict-candelaria.webp' },
+  { name: 'Dan Emanuel Pispis', photo: 'dan-emanuel-pispis.webp' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <ClientRouter />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Learn how QuakeStrike PH Bulletin brings together earthquake records, forecasts, and personal alerts in the Philippines." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>About · QuakeStrike PH Bulletin</title>
+  </head>
+  <body>
+    <a class="about-skip" href="#about" data-astro-reload>Skip to content</a>
+    <BulletinContentHeader page="/about" client:load />
+    <main class="about" id="about" tabindex="-1">
+      <div class="about-overview">
+        <section class="about-intro" aria-labelledby="about-title">
+          <h1 id="about-title">About QuakeStrike PH</h1>
+          <p>
+            QuakeStrike PH Bulletin is a public web app for exploring recent earthquakes in the Philippines.
+            Use the interactive map to see where an earthquake occurred, check its magnitude and depth,
+            and view a forecast when one is available.
+          </p>
+          <LinkButton href="/" size="lg" className="about-explore min-h-11 px-4">
+            Explore earthquakes <ArrowRight aria-hidden="true" />
+          </LinkButton>
+        </section>
+
+        <section class="about-features" aria-labelledby="about-features-title">
+          <h2 id="about-features-title">What the Bulletin offers</h2>
+          <dl>
+            <div class="about-feature">
+              <dt><MapPin aria-hidden="true" size={20} /> Earthquake records</dt>
+              <dd>Browse records linked to the original bulletins from the Philippine Institute of Volcanology and Seismology (PHIVOLCS).</dd>
+            </div>
+            <div class="about-feature">
+              <dt><Activity aria-hidden="true" size={20} /> Forecasts</dt>
+              <dd>See model estimates of possible further earthquake activity in the 24 hours after an observed earthquake.</dd>
+            </div>
+            <div class="about-feature">
+              <dt><Siren aria-hidden="true" size={20} /> Personal alerts</dt>
+              <dd>Opt in to email or SMS alerts and choose a minimum magnitude and an optional nearby-only filter.</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="about-team" aria-labelledby="about-team-title">
+        <h2 id="about-team-title">Meet the developers</h2>
+        <ul class="about-profiles" role="list">
+          {developers.map(({ name, photo, closeCrop }) => (
+            <li class="about-profile">
+              <span class="about-avatar">
+                <img
+                  class:list={{ 'about-avatar-close': closeCrop }}
+                  src={`/assets/developers/${photo}`}
+                  alt=""
+                  width="104"
+                  height="104"
+                  loading="lazy"
+                />
+              </span>
+              <div>
+                <p class="about-developer-name">{name}</p>
+                <p class="about-developer-class">BSIT-4B</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <BulletinTabMotion />
+  </body>
+</html>
+
+<style>
+  .about-skip {
+    position: fixed;
+    inset: 8px auto auto 8px;
+    z-index: 60;
+    padding: 12px;
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--primary);
+    translate: 0 -150%;
+  }
+
+  .about-skip:focus { translate: 0; }
+
+  .about {
+    width: min(1120px, calc(100% - 64px));
+    margin-inline: auto;
+    padding-block: clamp(32px, 5vw, 72px) 64px;
+  }
+
+  .about-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.11fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+  }
+
+  .about h1 {
+    max-width: 17ch;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .about h2 {
+    font-size: 1.375rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+
+  .about-intro p {
+    max-width: 56ch;
+    margin-block: 16px 24px;
+    color: var(--muted-foreground);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .about-intro :global(.about-explore) { color: var(--primary-foreground); }
+
+  .about-features {
+    padding: clamp(18px, 2.4vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+  }
+
+  .about-features dl { margin-top: 4px; }
+
+  .about-feature {
+    padding-block: 14px;
+  }
+
+  .about-feature + .about-feature { border-top: 1px solid var(--border); }
+  .about-feature:last-child { padding-bottom: 0; }
+  .about-feature svg { flex: none; color: var(--primary); }
+  .about-feature dt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 650;
+  }
+  .about-feature dd {
+    margin: 3px 0 0 32px;
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .about-team {
+    margin-top: clamp(32px, 5vw, 64px);
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--border);
+  }
+
+  .about-profiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .about-profile {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 14px;
+    padding: 22px 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .about-avatar {
+    width: clamp(72px, 10vw, 104px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .about-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-avatar img.about-avatar-close {
+    object-position: center top;
+    scale: 1.52;
+    transform-origin: 50% 29%;
+  }
+
+  .about-developer-name {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  .about-developer-class {
+    margin-top: 4px;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 760px) {
+    .about { width: calc(100% - 32px); }
+    .about-overview { grid-template-columns: 1fr; }
+    .about h1 { max-width: none; }
+    .about-profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-developer-name { min-block-size: 3em; }
+  }
+</style>
